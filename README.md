@@ -1,20 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 嘉文疯狂八点❤️ - 部署指南
 
-# Run and deploy your AI Studio app
+本项目已准备好部署到 GitHub 和 Vercel。
 
-This contains everything you need to run your app locally.
+## 1. 推送到 GitHub
 
-View your app in AI Studio: https://ai.studio/apps/95a4e8ef-d9a2-4acb-bd8b-3ed1ac97d8a5
+1. 在 GitHub 上创建一个新的仓库（例如 `crazy-eights`）。
+2. 在本地终端运行以下命令（假设你已经安装了 Git）：
 
-## Run Locally
+```bash
+git init
+git add .
+git commit -m "Initial commit: 嘉文疯狂八点❤️"
+git branch -M main
+git remote add origin https://github.com/你的用户名/crazy-eights.git
+git push -u origin main
+```
 
-**Prerequisites:**  Node.js
+## 2. 部署到 Vercel
 
+1. 登录 [Vercel](https://vercel.com/)。
+2. 点击 **"Add New"** -> **"Project"**。
+3. 导入你刚刚创建的 GitHub 仓库。
+4. 在 **Framework Preset** 中，Vercel 会自动检测到 **Vite**。
+5. **构建设置 (Build Settings)**:
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+6. **环境变量 (Environment Variables)** (如果将来使用 Gemini API):
+   - 添加 `GEMINI_API_KEY`。
+7. 点击 **"Deploy"**。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 项目结构
+
+- `src/App.tsx`: 游戏核心逻辑和 UI。
+- `src/constants.ts`: 扑克牌常量和工具函数。
+- `src/types.ts`: TypeScript 类型定义。
+- `vite.config.ts`: Vite 配置。
